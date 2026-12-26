@@ -206,8 +206,12 @@ async function showNotes(path = "") {
               <button class="outline-button small" id="insert-image" title="Selecciona, pega o arrastra una imagen">＋ Imagen</button>
               <button class="outline-button small" id="insert-diagram">＋ Diagrama</button>
               <button class="text-button" id="toggle-read">Modo lectura</button>
-              <button class="text-button" id="move-note">Mover</button>
-              <button class="danger-text" id="delete-note">Eliminar</button>
+              <button class="note-icon-button" id="move-note" type="button" aria-label="Mover nota" title="Mover nota">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h7l2 2h9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M12 14h6m-2.5-2.5L18 14l-2.5 2.5"/></svg>
+              </button>
+              <button class="note-icon-button" id="delete-note" type="button" aria-label="Eliminar nota" title="Eliminar nota">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/><path d="M10 11v5m4-5v5"/></svg>
+              </button>
               <button class="outline-button small" id="export-note-pdf">Exportar PDF</button>
               <button class="primary-button small" id="save-note">Guardar</button>
             </div>

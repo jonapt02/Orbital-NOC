@@ -10,6 +10,8 @@ Este archivo es el punto de referencia para saber qué funciona hoy y qué falta
 - Aplicación Flask local, con escucha predeterminada en `127.0.0.1:5000`.
 - Identidad visual Orbital aplicada con variantes claras/oscuras y favicon desde `orbital-noc-imagen/`.
 - Barra lateral fija al viewport, con desplazamiento propio si sus controles no caben en la altura disponible.
+- Editor de notas responsive: limita el editor al espacio disponible, envuelve líneas de texto largas y apila lista, editor y vista previa en pantallas estrechas; bordes suaves y redondeados.
+- Acciones Mover/Eliminar en la barra de notas con iconos SVG neutros, botones accesibles y controles de vista previa/lectura sin azul llamativo.
 - Bóvedas sin carpetas ni notas impuestas; el usuario puede empezar en la raíz y crear carpetas cuando las necesite.
 - Notas Markdown como archivos; explorador, crear, editar, guardar automático/manual, eliminar y mover/renombrar.
 - Editor CodeMirror local sin numeración de líneas; vista previa Markdown sanitizada, modo lectura, LaTeX con KaTeX, resaltado de bloques comunes y enlaces `[[nota]]`.
@@ -41,6 +43,7 @@ Este archivo es el punto de referencia para saber qué funciona hoy y qué falta
 - Vista de impresión probada en Chromium: el PDF conserva Markdown renderizado, código y LaTeX; la interfaz de la app se oculta en la página impresa.
 - `sh -n scripts/install-container.sh` y validación de sintaxis YAML de Compose: correctos. La imagen y el arranque real de Docker Compose siguen sin verificarse porque Docker no está instalado en este entorno.
 - Chromium: barra lateral fija durante scroll largo; sin desbordamiento horizontal en nota extensa a 375 px y 320 px; logotipos claros/oscuros correctos y botones primarios legibles en ambos temas.
+- Chromium: editor y vista previa probados a 320, 375, 680, 768, 800 y 1024 px; sin desbordamiento horizontal, paneles dentro de la tarjeta y texto sin espacios largos envuelto dentro del editor y la vista previa.
 - Pruebas manuales en Chromium: vista previa LaTeX y en vivo, carga de imagen, inserción de snapshot y enlace al diagrama editable, guardado/reapertura de topología, conexión con VLAN, variantes de switch de 8/48 puertos, nuevas interfaces de laptop y exportación SVG/PNG. También se verificaron plantillas NOC/SOC, filtro y edición sin números de línea.
 
 ## Pendiente
