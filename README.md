@@ -2,7 +2,7 @@
 
 Orbital NOC is a local-first technical knowledge workspace for Markdown notes and editable network topology diagrams.
 
-For the current implementation status and outstanding work, see [ESTADO_PROYECTO.md](ESTADO_PROYECTO.md).
+Current release target: **Beta 1 (local)**. See [ESTADO_PROYECTO.md](ESTADO_PROYECTO.md) for verified flows and remaining hardening items before a stable 1.0.
 
 ## Run on Debian 13
 

@@ -1,0 +1,17 @@
+{
+  "name": "orbital-noc",
+  "private": true,
+  "scripts": {
+    "build": "esbuild app/frontend/main.js --bundle --minify --outfile=app/static/vendor/app.js && esbuild app/frontend/main.css --bundle --minify --outdir=app/static/vendor --loader:.woff2=file --loader:.woff=file --loader:.ttf=file --asset-names=fonts/[name]"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.8.1",
+    "@codemirror/lang-markdown": "^6.3.2",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.36.5",
+    "esbuild": "^0.25.0",
+    "highlight.js": "^11.11.1",
+    "katex": "^0.19.2"
+  }
+}
