@@ -44,6 +44,8 @@ npm install
 npm run build
 ```
 
+[![Architecture diagram of jonapt02/orbital-noc](https://gitdiagram.com/jonapt02/orbital-noc/diagram.png)](https://gitdiagram.com/jonapt02/orbital-noc?utm_source=readme&utm_medium=picture)
+
 Bundled frontend dependency notices are in `app/static/vendor/THIRD_PARTY_LICENSES.txt`.
 
 To run tests, install the requirements and use `python -m unittest discover -s tests`.
