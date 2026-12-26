@@ -2,5 +2,8 @@
 __pycache__/
 *.py[cod]
 instance/
-vaults/
+vaults/*
+!vaults/Orbital-Vault/
+vaults/Orbital-Vault/*
+!vaults/Orbital-Vault/Bienvenido a Orbital NOC.md
 node_modules/

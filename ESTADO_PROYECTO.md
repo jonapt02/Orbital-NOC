@@ -28,6 +28,8 @@ Este archivo es el punto de referencia para saber qué funciona hoy y qué falta
 - Protección CSRF, validación de rutas y validación de diagramas JSON.
 - JavaScript, CSS, fuentes y dependencias frontend servidos localmente; sin CDN para estas funciones.
 - Autoguardado comprobado manualmente en notas y Network Lab: activado guarda tras una pausa breve; desactivado deja los cambios pendientes hasta guardar manualmente o reactivarlo.
+- Despliegue Debian con Docker Compose: instalador de un comando, contenedor no-root con Waitress, reinicio automático y volúmenes persistentes para la bóveda y la configuración.
+- La nota de bienvenida se incluye en el repositorio y se copia a una bóveda nueva sin sobrescribir las ediciones existentes.
 
 ## Comprobaciones realizadas
 
@@ -37,6 +39,7 @@ Este archivo es el punto de referencia para saber qué funciona hoy y qué falta
 - `npm audit --omit=dev`: **0 vulnerabilidades**.
 - Comprobación manual Chromium: con autoguardado desactivado, editar una propiedad del diagrama mantiene el estado «Cambios pendientes»; al reactivarlo cambia a «Autoguardado».
 - Vista de impresión probada en Chromium: el PDF conserva Markdown renderizado, código y LaTeX; la interfaz de la app se oculta en la página impresa.
+- `sh -n scripts/install-container.sh` y validación de sintaxis YAML de Compose: correctos. La imagen y el arranque real de Docker Compose siguen sin verificarse porque Docker no está instalado en este entorno.
 - Chromium: barra lateral fija durante scroll largo; sin desbordamiento horizontal en nota extensa a 375 px y 320 px; logotipos claros/oscuros correctos y botones primarios legibles en ambos temas.
 - Pruebas manuales en Chromium: vista previa LaTeX y en vivo, carga de imagen, inserción de snapshot y enlace al diagrama editable, guardado/reapertura de topología, conexión con VLAN, variantes de switch de 8/48 puertos, nuevas interfaces de laptop y exportación SVG/PNG. También se verificaron plantillas NOC/SOC, filtro y edición sin números de línea.
 
@@ -48,6 +51,7 @@ Este archivo es el punto de referencia para saber qué funciona hoy y qué falta
 - [ ] Revisar accesibilidad y experiencia en pantallas pequeñas.
 - [ ] Automatizar en navegador los flujos de notas, conexiones y VLAN.
 - [ ] Añadir pruebas de navegador automatizadas para notas y topologías, incluyendo reabrir, mover equipos y exportaciones.
+- [ ] Construir y probar el contenedor en un equipo Debian con Docker disponible, incluida la comprobación de salud y persistencia tras reiniciar.
 
 ### Después
 
@@ -73,6 +77,8 @@ Los recursos frontend ya están compilados y Node.js no es necesario para ejecut
 npm install
 npm run build
 ```
+
+Para instalar y ejecutar la versión en contenedor en Debian, consulta [README.md](README.md) y ejecuta `sudo ./scripts/install-container.sh` desde la raíz del repositorio.
 
 ## Ubicaciones importantes
 

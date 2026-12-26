@@ -1,0 +1,30 @@
+services:
+  orbital-noc:
+    build: .
+    container_name: orbital-noc
+    restart: unless-stopped
+    init: true
+    environment:
+      ORBITAL_INSTANCE_DIR: /data/instance
+      ORBITAL_VAULTS_DIR: /data/vaults
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - orbital_instance:/data/instance
+      - orbital_vaults:/data/vaults
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=4).close()"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  orbital_instance:
+  orbital_vaults:

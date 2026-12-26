@@ -1,0 +1,11 @@
+.git/
+.venv/
+__pycache__/
+*.py[cod]
+instance/
+node_modules/
+orbital-noc-imagen/
+vaults/*
+!vaults/Orbital-Vault/
+vaults/Orbital-Vault/*
+!vaults/Orbital-Vault/Bienvenido a Orbital NOC.md
