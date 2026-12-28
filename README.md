@@ -1,26 +1,32 @@
 # Orbital NOC
 
-Orbital NOC is a local-first technical knowledge workspace for Markdown notes and editable network topology diagrams.
+Orbital NOC es un espacio de trabajo de conocimiento técnico con prioridad en el almacenamiento local (*local-first*), diseñado para gestionar notas en Markdown y diagramas editables de topologías de red.
 
-Current release target: **Beta 1 (local)**. See [ESTADO_PROYECTO.md](ESTADO_PROYECTO.md) for verified flows and remaining hardening items before a stable 1.0.
+Objetivo de la versión actual: **Beta 1 (local)**. Consulta [ESTADO_PROYECTO.md](ESTADO_PROYECTO.md) para conocer los flujos de trabajo verificados y los aspectos pendientes de reforzar antes de alcanzar una versión estable 1.0.
 
 ## Instalar y dejar ejecutándose en un contenedor (Debian 13)
 
-Desde la raíz del repositorio, ejecuta este comando una sola vez. Instala Docker/Compose si hacen falta, construye la aplicación con sus dependencias y la deja ejecutándose en segundo plano:
+Desde la raíz del repositorio, ejecuta este comando una sola vez. Instala Docker/Compose si es necesario, construye la aplicación con sus dependencias y la deja ejecutándose en segundo plano:
 
 ```bash
 sudo ./scripts/install-container.sh
 ```
 
-Abre [http://127.0.0.1:5000](http://127.0.0.1:5000). El contenedor se reinicia automáticamente después de reiniciar el equipo, salvo que lo detengas. La bóveda y la configuración se conservan en volúmenes Docker; la nota de bienvenida se instala en una bóveda nueva. Si tienes la app local abierta en el puerto 5000, detenla antes de iniciar el contenedor.
+Abre [http://127.0.0.1:5000](http://127.0.0.1:5000). El contenedor se reinicia automáticamente después de reiniciar el equipo, a menos que lo detengas.
 
-Para detener el contenedor sin borrar tus datos:
+La bóveda y la configuración se conservan en volúmenes de Docker. La nota de bienvenida se instala automáticamente en una bóveda nueva.
+
+Si tienes la aplicación ejecutándose localmente en el puerto 5000, detenla antes de iniciar el contenedor.
+
+Para detener el contenedor sin eliminar tus datos:
 
 ```bash
 sudo docker compose down
 ```
 
-**No uses `docker compose down -v` si quieres conservar las notas.** Para actualizar la app después de cambios:
+**No utilices `docker compose down -v` si deseas conservar tus notas.**
+
+Para actualizar la aplicación después de realizar cambios:
 
 ```bash
 sudo docker compose up -d --build
@@ -35,20 +41,41 @@ pip install -r requirements.txt
 python3 app.py
 ```
 
-Open `http://127.0.0.1:5000`. In a local run, notes and diagrams are stored as files in `~/Orbital-NOC/vaults/Orbital-Vault`; SQLite contains only the rebuildable search index and active-vault setting. The default listener is loopback-only.
+Abre `http://127.0.0.1:5000`.
 
-Prebuilt frontend assets are included, so Node.js is optional at runtime. To rebuild them after editing the frontend:
+Cuando la aplicación se ejecuta localmente, las notas y los diagramas se almacenan como archivos en:
+
+`~/Orbital-NOC/vaults/Orbital-Vault`
+
+SQLite contiene únicamente el índice de búsqueda, que puede reconstruirse, y la configuración de la bóveda activa.
+
+De forma predeterminada, el servidor solo escucha conexiones locales (*loopback*).
+
+Los recursos del frontend previamente compilados están incluidos, por lo que Node.js es opcional durante la ejecución.
+
+Para reconstruirlos después de modificar el frontend:
 
 ```bash
 npm install
 npm run build
 ```
 
-[![Architecture diagram of jonapt02/orbital-noc](https://gitdiagram.com/jonapt02/orbital-noc/diagram.png)](https://gitdiagram.com/jonapt02/orbital-noc?utm_source=readme&utm_medium=picture)
+[![Diagrama de arquitectura de jonapt02/orbital-noc](https://gitdiagram.com/jonapt02/orbital-noc/diagram.png)](https://gitdiagram.com/jonapt02/orbital-noc?utm_source=readme&utm_medium=picture)
 
-Bundled frontend dependency notices are in `app/static/vendor/THIRD_PARTY_LICENSES.txt`.
+Los avisos de licencias de las dependencias del frontend incluidas se encuentran en:
 
-To run tests, install the requirements and use `python -m unittest discover -s tests`.
+`app/static/vendor/THIRD_PARTY_LICENSES.txt`
 
-The editor bundles CodeMirror and KaTeX locally; the app does not load critical features from a CDN. Notes can be exported as PDF from the editor using the browser's print dialog (choose “Save as PDF”). Network Lab diagrams are JSON files and can be exported as SVG or PNG from the browser.
+Para ejecutar las pruebas, instala las dependencias y utiliza:
+
+```bash
+python -m unittest discover -s tests
+```
+
+El editor incluye CodeMirror y KaTeX de forma local; la aplicación no carga funcionalidades críticas desde una CDN.
+
+Las notas se pueden exportar a PDF desde el editor mediante el cuadro de diálogo de impresión del navegador (selecciona «Guardar como PDF»).
+
+Los diagramas de Network Lab son archivos JSON y se pueden exportar como SVG o PNG directamente desde el navegador.
+
 # Orbital-NOC
